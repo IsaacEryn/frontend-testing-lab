@@ -38,6 +38,11 @@ export function UserSearch() {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="이름 또는 이메일"
       />
+      {query && (
+        <button type="button" aria-label="검색어 지우기" onClick={() => setQuery('')}>
+          ✕
+        </button>
+      )}
 
       {status === 'loading' && <p>불러오는 중…</p>}
       {status === 'error' && <p role="alert">사용자를 불러오지 못했습니다.</p>}
