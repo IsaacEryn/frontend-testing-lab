@@ -5,6 +5,9 @@ Companion repository for the blog series **"Frontend Testing, Done Right"**.
 
 **Stack**: React · Vite · TypeScript · Vitest · Testing Library · MSW · Playwright · @axe-core/playwright
 
+🖥️ **라이브 데모 · Live demo**: https://isaaceryn.github.io/frontend-testing-lab/ — 설치 없이 데모 앱을 바로 체험할 수 있습니다 (MSW 목 데이터로 동작).
+⚡ **코드 바로 열기 · Open in StackBlitz**: https://stackblitz.com/github/IsaacEryn/frontend-testing-lab — 브라우저에서 코드 탐색·실행.
+
 ---
 
 ## 빠른 시작 · Quick start
