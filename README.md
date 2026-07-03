@@ -13,7 +13,9 @@ Companion repository for the blog series **"Frontend Testing, Done Right"**.
 npm install
 npm run dev        # 개발 서버 (MSW 목 데이터로 /api 동작) · dev server
 npm test           # 단위·컴포넌트 테스트 (Vitest) · unit & component
-npm run coverage   # 커버리지 · coverage
+npm run test:watch # 감시 모드 (TDD) · watch mode
+npm run typecheck  # 테스트·e2e 포함 타입 검사 · typecheck incl. tests
+npm run coverage   # 커버리지 (앱 코드만 측정) · coverage
 npm run e2e        # E2E + 접근성 (Playwright) · 최초 1회: npx playwright install
 ```
 
@@ -26,12 +28,13 @@ npm run e2e        # E2E + 접근성 (Playwright) · 최초 1회: npx playwright
 
 | 경로 | 설명 |
 |------|------|
-| `src/lib/` | 순수 함수 (단위 테스트 대상) |
+| `src/lib/` | 순수 함수 (단위 테스트 대상) — `debounce`·`analytics`는 앱에서 쓰이진 않는 **학습용 독립 예제**입니다 |
 | `src/components/` | React 컴포넌트 (Testing Library) |
 | `src/mocks/` | MSW 핸들러 · 서버(Node) · 워커(브라우저) |
 | `src/test/setup.ts` | 테스트 셋업 (jest-dom, MSW 라이프사이클) |
 | `e2e/` | Playwright E2E + axe 접근성 스캔 |
-| `.github/workflows/` | CI (테스트·빌드·E2E 게이트) |
+| `.github/workflows/` | CI (테스트·타입체크·빌드·E2E 게이트) |
+| `public/mockServiceWorker.js` | MSW가 생성한 워커 — CI/클론 직후에도 dev 목업이 바로 돌도록 **의도적으로 커밋**했습니다 (MSW 업데이트 시 `npx msw init public`으로 재생성) |
 
 ## 시리즈 ↔ 코드 · Series map
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fetchUsers, filterByQuery, type User } from '../lib/users'
 
 type Status = 'loading' | 'error' | 'ready'
@@ -7,6 +7,7 @@ export function UserSearch() {
   const [users, setUsers] = useState<User[]>([])
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('loading')
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     let active = true
@@ -25,6 +26,12 @@ export function UserSearch() {
     }
   }, [])
 
+  const clearQuery = () => {
+    setQuery('')
+    // 버튼이 사라지므로 포커스를 입력창으로 되돌린다 (키보드 사용자 배려)
+    inputRef.current?.focus()
+  }
+
   const visible = filterByQuery(users, query)
 
   return (
@@ -32,6 +39,7 @@ export function UserSearch() {
       <h2 id="search-heading">사용자 검색</h2>
       <label htmlFor="q">검색</label>{' '}
       <input
+        ref={inputRef}
         id="q"
         type="search"
         value={query}
@@ -39,7 +47,7 @@ export function UserSearch() {
         placeholder="이름 또는 이메일"
       />
       {query && (
-        <button type="button" aria-label="검색어 지우기" onClick={() => setQuery('')}>
+        <button type="button" aria-label="검색어 지우기" onClick={clearQuery}>
           ✕
         </button>
       )}

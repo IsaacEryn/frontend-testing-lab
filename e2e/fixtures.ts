@@ -1,7 +1,11 @@
 import { test as base, type Page } from '@playwright/test'
 
 class DashboardPage {
-  constructor(readonly page: Page) {}
+  readonly page: Page
+
+  constructor(page: Page) {
+    this.page = page
+  }
 
   async goto() {
     await this.page.goto('/')

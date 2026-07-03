@@ -10,6 +10,11 @@ export default defineConfig({
     setupFiles: './src/test/setup.ts',
     css: false,
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
-    coverage: { provider: 'v8', reporter: ['text', 'html'] },
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      // 앱 코드만 측정: 목·셋업·엔트리는 커버리지 대상이 아니다
+      exclude: ['node_modules/', 'dist/', 'e2e/', 'src/mocks/', 'src/test/', 'src/main.tsx', '*.config.ts'],
+    },
   },
 })

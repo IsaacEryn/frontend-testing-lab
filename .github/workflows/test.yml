@@ -15,6 +15,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run typecheck # 테스트·e2e 파일 타입 검사
       - run: npm run build
 
   e2e:

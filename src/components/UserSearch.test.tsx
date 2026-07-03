@@ -39,5 +39,7 @@ describe('UserSearch', () => {
 
     expect(screen.getByLabelText('검색')).toHaveValue('')
     expect(screen.getByText('Alice Kim')).toBeInTheDocument()
+    // 버튼이 사라졌으니 포커스는 입력창으로 돌아와야 한다
+    expect(screen.getByLabelText('검색')).toHaveFocus()
   })
 })
