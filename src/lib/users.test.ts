@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { filterByQuery, type User } from './users'
+import { http, HttpResponse } from 'msw'
+import { server } from '../mocks/server'
+import { fetchUsers, filterByQuery, type User } from './users'
 
 // Arrange — 모든 테스트가 함께 쓸 재료
 const users: User[] = [
@@ -26,5 +28,16 @@ describe('filterByQuery', () => {
 
   it('일치하는 항목이 없으면 빈 배열', () => {
     expect(filterByQuery(users, 'zzz')).toEqual([])
+  })
+})
+
+describe('fetchUsers', () => {
+  it('사용자 목록을 가져온다', async () => {
+    await expect(fetchUsers()).resolves.toHaveLength(3)
+  })
+
+  it('서버 오류면 에러를 던진다', async () => {
+    server.use(http.get('/api/users', () => new HttpResponse(null, { status: 500 })))
+    await expect(fetchUsers()).rejects.toThrow('failed to fetch users')
   })
 })

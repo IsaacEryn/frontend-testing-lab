@@ -8,3 +8,9 @@ export function filterByQuery(users: User[], query: string): User[] {
     (u) => u.name.toLowerCase().includes(k) || u.email.toLowerCase().includes(k),
   )
 }
+
+export async function fetchUsers(): Promise<User[]> {
+  const res = await fetch('/api/users')
+  if (!res.ok) throw new Error('failed to fetch users')
+  return (await res.json()) as User[]
+}
