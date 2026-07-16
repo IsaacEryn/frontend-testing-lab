@@ -5,6 +5,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,      // CI에서 test.only 커밋 방지
   retries: process.env.CI ? 2 : 0,   // 리트라이는 CI에서만 (flaky 신호는 리포트로 확인)
+  reporter: process.env.CI
+    ? [['list'], ['html', { open: 'never' }]]  // CI: 아티팩트용 HTML 리포트 생성
+    : 'list',
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'on-first-retry',
