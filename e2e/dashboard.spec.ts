@@ -3,11 +3,14 @@ import { test, expect } from '@playwright/test'
 test('대시보드에서 사용자를 검색한다', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: '대시보드' })).toBeVisible()
-  await expect(page.getByText('Alice Kim')).toBeVisible()  // 목록 로딩까지 확인
 
-  // 사용자처럼: 검색창을 찾아 타이핑
+  // 이름이 포함된 목록 행을 찾는 로케이터 (쓰는 순간 조회 — 지연 평가)
+  const row = (name: string) => page.getByRole('listitem').filter({ hasText: name })
+  await expect(row('Alice Kim')).toBeVisible()
+
+  // getByLabel('검색')은 strict mode 위반(영역+입력창 2매칭) → 더 구체적인 role로
   await page.getByRole('searchbox', { name: '검색' }).fill('carol')
 
-  await expect(page.getByText('Carol Park')).toBeVisible()
-  await expect(page.getByText('Alice Kim')).toHaveCount(0)  // 0개 = 화면에서 사라짐
+  await expect(row('Carol Park')).toBeVisible()
+  await expect(row('Alice Kim')).toHaveCount(0)
 })
